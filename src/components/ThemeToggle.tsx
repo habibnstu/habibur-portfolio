@@ -1,15 +1,19 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Moon, Sun } from "lucide-react";
 
-export default function ThemeToggle() {
-  const [dark, setDark] = useState(false);
+// The <html> class is the source of truth for the theme
+const subscribe = (onChange: () => void) => {
+  const observer = new MutationObserver(onChange);
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+  return () => observer.disconnect();
+};
+const isDark = () => document.documentElement.classList.contains("dark");
 
-  useEffect(() => {
-    setDark(document.documentElement.classList.contains("dark"));
-  }, []);
+export default function ThemeToggle() {
+  const dark = useSyncExternalStore(subscribe, isDark, () => false);
 
   const toggleTheme = () => {
     const next = !dark;
@@ -17,7 +21,6 @@ export default function ThemeToggle() {
     try {
       localStorage.setItem("theme", next ? "dark" : "light");
     } catch {}
-    setDark(next);
   };
 
   return (

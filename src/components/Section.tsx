@@ -77,7 +77,7 @@ export default function Section({ id, title, intro, icon: Icon, tone = "sky", ch
   const t = tones[tone];
   return (
     <section id={id} className="mx-auto max-w-6xl px-5 sm:px-8">
-      <div className="grid gap-8 border-t border-line py-16 md:py-20 lg:grid-cols-[260px_1fr] lg:gap-16">
+      <div className="grid gap-8 border-t border-line py-10 md:py-12 lg:grid-cols-[260px_1fr] lg:gap-12">
         <motion.header
           initial={{ opacity: 0, x: -16 }}
           whileInView={{ opacity: 1, x: 0 }}

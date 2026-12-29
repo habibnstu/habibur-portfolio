@@ -12,7 +12,7 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="relative mt-10 border-t border-line">
+    <footer className="relative mt-4 border-t border-line">
       <div aria-hidden className="absolute inset-x-0 -top-px h-px bg-gradient-to-r from-transparent via-grape/60 to-transparent" />
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-5 py-8 pb-24 sm:flex-row sm:px-8 sm:pb-8">
         <p className="text-sm text-muted">

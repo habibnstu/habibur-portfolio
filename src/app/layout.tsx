@@ -5,6 +5,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ScrollProgress from "@/components/ScrollProgress";
 import Providers from "@/components/Providers";
+import { profile } from "@/data/profile";
 
 const manrope = Manrope({
   subsets: ["latin"],
@@ -13,6 +14,8 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(profile.siteUrl),
+  alternates: { canonical: "/" },
   title: "MD. Habibur Rahman | .NET Full Stack Developer",
   description:
     "Professional .NET Full Stack Developer specializing in ASP.NET Core, Web API, React, Next.js and SQL Server.",

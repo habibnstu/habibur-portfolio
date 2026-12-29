@@ -17,7 +17,7 @@ export default function About() {
       <Reveal>
         <p className="max-w-[62ch] text-lg leading-[1.75] text-ink/90">
           I’m a .NET Full Stack Developer who enjoys turning business processes into reliable software.
-          I work with ASP.NET Core, Web API, React and Angular, and I care about clean architecture,
+          I work with ASP.NET Core, Web API, React, Angular and React Native, and I care about clean architecture,
           secure APIs and SQL that stays fast as the data grows.
         </p>
         <p className="mt-5 max-w-[62ch] leading-[1.75] text-muted">

@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { MessageCircle, X, Send } from "lucide-react";
+import { projects, type ProjectType } from "@/data/projects";
+import { skillCategories } from "@/data/skills";
 
 type Message = {
   role: "user" | "bot";
@@ -20,75 +22,42 @@ const suggestions = [
   "Database Experience"
 ];
 
+const titlesOf = (type: ProjectType) => projects.filter((p) => p.type === type).map((p) => `• ${p.title}`);
+
 // Professional response database
 const responses = {
-  skills: `**Technical Skills & Competencies:**
+  skills: [
+    "**Technical Skills:**",
+    ...skillCategories.flatMap((c) => ["", `**${c.title}:**`, `• ${c.skills.join(", ")}`]),
+  ].join("\n"),
 
-**Backend Development:**
-• C#, .NET Core, ASP.NET Core MVC, ASP.NET Core Web API
-• Entity Framework Core, LINQ, RESTful API Design
-• JWT Authentication, Role-based Access Control (RBAC)
-• Clean Architecture & Repository Pattern
-
-**Frontend Development:**
-• React.js, Angular, Next.js
-• TypeScript, JavaScript (ES6+)
-• HTML5, CSS3, Tailwind CSS, Bootstrap 5
-
-**Database & Tools:**
-• SQL Server, T-SQL, Stored Procedures, Triggers
-• Entity Framework Core
-• Git, GitHub, JWT, Postman
-
-**Other Expertise:**
-• Microservices Architecture
-• Third-party API Integration
-• Performance Optimization & Debugging`,
-
-  projects: `**Featured Projects Portfolio:**
-
-**Personal Projects:**
-1. **TechJobs Platform** - Full-stack job portal with JWT auth, role-based access, and Clean Architecture using ASP.NET Core + React/Angular
-2. **SkillDev Referral System** - Training center management with commission tracking and student enrollment
-3. **AmarCart eCommerce** - Complete e-commerce solution with cart, orders, admin panel, and authentication
-4. **FishBazaar** - Node.js e-commerce platform with MongoDB for fish product marketplace
-
-**Professional Contributions:**
-1. **POS System** - Enterprise point-of-sale solution with inventory management
-2. **HR Management System** - Employee tracking, leave management, and API integration
-3. **E-Commerce Enterprise Platform** - Backend APIs for large-scale e-commerce
-4. **KPI Dashboard** - Performance tracking and reporting system
-
-**Other Projects:**
-• Database design, CRUD applications, Design Patterns implementation`,
+  projects: [
+    "**Featured Projects Portfolio:**",
+    "",
+    "**Professional Contributions:**",
+    ...titlesOf("professional contribution"),
+    "",
+    "**Personal Projects:**",
+    ...titlesOf("personal project"),
+    "",
+    `Plus ${titlesOf("other").length} practice projects in the Projects section.`,
+  ].join("\n"),
 
   experience: `**Professional Experience:**
 
-**IT Officer** | Fashion Tax Ltd, Dhaka | *Current Role*
+**Jr. Officer, IT Department** | Fashion Tax Ltd, Dhaka | September 2025 - Present
 
 **Key Responsibilities:**
-• Developing and maintaining enterprise-level POS, HR, and ERP systems
-• Building scalable web applications using ASP.NET Core + React + Next.js
-• Creating RESTful APIs and integrating third-party services
-• Database design and optimization using SQL Server
-• Collaborating with cross-functional teams on full-stack development
-
-**Technical Environment:**
-• Backend: ASP.NET Core, C#, Web API, Entity Framework
-• Frontend: React, Next.js, TypeScript
-• Database: SQL Server
-• Tools: Git ,Postman, Visual Studio, Azure DevOps
-
-**Notable Achievements:**
-• Successfully delivered 3 enterprise modules ahead of schedule
-• Improved API response time by 40% through query optimization
-• Implemented secure authentication systems for multiple applications`,
+• Maintaining and enhancing features of a large-scale POS system
+• Developing and maintaining web applications with ASP.NET Core Web API and MVC
+• Building responsive interfaces with React and Next.js
+• Contributing to internal systems, including an exam management platform`,
 
   contact: `**Contact Information & Professional Links:**
 
 📧 **Email:** mdhabibnstu@gmail.com
 📱 **WhatsApp:** +88 01581901743
-📍 **Location:** Mirpur-10, Dhaka, Bangladesh
+📍 **Location:** Wireless, Mohakhali, Dhaka, Bangladesh
 
 💼 **Open for:**
 • Full-stack development opportunities
@@ -99,93 +68,53 @@ const responses = {
 **Best Time to Connect:**
 Response within 24 hours`,
 
-  techjobs: `**TechJobs Platform - Detailed Overview:**
+  techjobs: `**TechJobs Platform (ongoing):**
 
-**Architecture:** Clean Architecture with Repository Pattern
-**Backend:** ASP.NET Core Web API, C#, EF Core, JWT
-**Frontend:** React + Angular (dual implementation)
-**Database:** SQL Server with optimized queries
+A job portal connecting job seekers and employers.
 
-**Key Features:**
-• JWT-based secure authentication & authorization
-• Role-based access (Job Seeker, Employer, Admin)
-• Job posting, application tracking, resume upload
-• Real-time notifications and email alerts
-• Advanced search & filtering with pagination
-• Responsive design for mobile & desktop
+**Technology:**
+• ASP.NET Core Web API, C#, EF Core, SQL Server
+• Angular, TypeScript, JWT
 
-**Technical Highlights:**
-• Implemented middleware for global exception handling
-• Used DTOs for data transfer between layers
-• Integrated logging for error tracking
-• Unit testing for critical business logic`,
+**Features:**
+• Separate dashboards for Admin, Employer and Job Seeker
+• Job posting, applications and profile management
+• CV upload, search, filter and pagination
+• Clean Architecture with modular REST APIs`,
 
-  pos: `**POS System - Technical Architecture:**
+  pos: `**Point of Sale Work:**
 
-**Technology Stack:**
-• **Backend:** ASP.NET Core Web API (.NET 6/7)
-• **Frontend:** ASP.NET Core MVC with Razor Pages
-• **Database:** SQL Server with stored procedures
-• **Authentication:** JWT + Identity Framework
+**FTPOS** is a retail system I work on at Fashion Tax Ltd.
 
-**Core Modules:**
-• **Inventory Management:** Product tracking, stock alerts
-• **Sales Processing:** Billing, invoices, payment handling
-• **Customer Management:** Loyalty points, purchase history
-• **Reporting:** Daily sales, profit analysis, tax reports
-• **User Management:** Role-based access for staff/admin
+**Covers:**
+• Sales, purchase, item transfer and return
+• Discounts and stock
+• Barcode and thermal label printing
+• Sales reports and accounting
 
-**Key Features:**
-• Barcode scanning integration
-• Multiple payment methods (Cash, Card, Mobile Banking)
-• Real-time inventory updates
-• Sales analytics dashboard
-• Print receipts & thermal printer support
-• Offline mode capability`,
+**Technology:**
+• ASP.NET Core 6 MVC, ASP.NET Core Web API, SQL Server, ReportViewer, ZXing`,
 
-  dotnet: `**.NET Core Expertise Summary:**
+  dotnet: `**.NET Experience:**
 
-**Core Competencies:**
-• **ASP.NET Core MVC** - Building robust web applications with Razor views
-• **ASP.NET Core Web API** - RESTful API development with OpenAPI/Swagger
-• **Entity Framework Core** - Code-first & database-first approaches
-• **Authentication** - JWT, Identity Framework, OAuth 2.0
-• **Dependency Injection** - Built-in IoC container configuration
+• ASP.NET Core MVC and Web API
+• Entity Framework Core and Dapper
+• JWT authentication and Identity Framework
+• Swagger for API documentation
+• Repository pattern and dependency injection
 
-**Advanced Topics:**
-• Middleware pipeline customization
-• Global exception handling
-• Background services (IHostedService)
-• SignalR for real-time features
+**Training:**
+• 788-hour IsDB-BISEW ESAD-CS programme`,
 
-**Best Practices:**
-• Clean Architecture & Repository Pattern
-• Async/Await for improved performance
-• SOLID principles implementation
-• Unit & Integration testing (xUnit, Moq)`,
+  database: `**Database Experience:**
 
-  database: `**Database & Data Management Experience:**
+**SQL Server:**
+• Stored procedures, triggers, views and indexes
+• CTEs, aggregations and ranking functions
+• Entity Framework Core, Dapper and ADO.NET
 
-**SQL Server Expertise:**
-• Complex query writing with JOINs, subqueries, CTEs
-• Stored procedures, functions, triggers, views
-• Index optimization and query performance tuning
-• Transaction management and isolation levels
-• Database normalization & denormalization
-• Backup, recovery, and migration strategies
-
-**ORM Tools:**
-• Entity Framework Core (Code First, Database First)
-• Dapper for micro-ORM requirements
-• LINQ to SQL and Lambda expressions
-
-**MongoDB (NoSQL):**
-• Document-based data modeling
-• Aggregation pipeline for complex queries
-• Indexing for performance optimization
-
-**Other Tools:**
-• SQL Server Management Studio (SSMS)`
+**MongoDB:**
+• Used in the FishBazaar e-commerce project`
 };
 
 export default function AIChat() {
@@ -196,12 +125,24 @@ export default function AIChat() {
   const [messages, setMessages] = useState<Message[]>([
     {
       role: "bot",
-      text: "👋 **Welcome!** I'm Habibur's AI Assistant. I can provide detailed information about:\n\n• Technical Skills & Expertise\n• Professional Experience\n• Project Portfolio\n• Contact & Collaboration\n\n**What would you like to know?**"
+      text: "👋 **Welcome!** I'm Habibur's portfolio assistant. I can provide detailed information about:\n\n• Technical Skills & Expertise\n• Professional Experience\n• Project Portfolio\n• Contact & Collaboration\n\n**What would you like to know?**"
     }
   ]);
 
   const getProfessionalResponse = (msg: string): string => {
     const lower = msg.toLowerCase();
+
+    // Specific project: TechJobs
+    if (lower.includes("techjobs") || lower.includes("job portal"))
+      return responses.techjobs;
+
+    // Specific project: POS
+    if (/\bpos\b/.test(lower) || lower.includes("point of sale"))
+      return responses.pos;
+
+    // Database
+    if (lower.includes("database") || lower.includes("sql") || lower.includes("mongodb"))
+      return responses.database;
 
     // Skills related
     if (lower.includes("skill") || lower.includes("technology") || lower.includes("tech stack"))
@@ -219,25 +160,13 @@ export default function AIChat() {
     if (lower.includes("contact") || lower.includes("email") || lower.includes("phone") || lower.includes("reach"))
       return responses.contact;
 
-    // Specific project: TechJobs
-    if (lower.includes("techjobs") || lower.includes("job portal"))
-      return responses.techjobs;
-
-    // Specific project: POS
-    if (lower.includes("pos") || lower.includes("point of sale"))
-      return responses.pos;
-
     // .NET Core
     if (lower.includes(".net") || lower.includes("dotnet") || lower.includes("asp.net"))
       return responses.dotnet;
 
-    // Database
-    if (lower.includes("database") || lower.includes("sql") || lower.includes("mongodb"))
-      return responses.database;
-
     // Education
     if (lower.includes("education") || lower.includes("degree") || lower.includes("university")) {
-      return "**Education Background:**\n\n• **B.Sc. in Computer Science & Engineering**\n  *Working Experience Equivalent*\n• **Professional Certifications:**\n  - ASP.NET Core Certification\n  - React & Modern JS\n  - SQL Server Database Design\n• **Continuous Learning:**\n  - System Design & Architecture\n  - Cloud Computing (Azure Fundamentals)\n  - Microservices with .NET";
+      return "**Education Background:**\n\n• **B.Sc. in Fisheries** (2020)\n  Noakhali Science and Technology University\n\n**Professional Training:**\n• Diploma in Enterprise Systems Analysis and Design (C# .NET), IsDB-BISEW IT Scholarship Programme, 788 hours";
     }
 
     // Default response with better structure

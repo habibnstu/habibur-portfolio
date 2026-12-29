@@ -8,8 +8,8 @@ import { projects, type Project, type ProjectType } from "@/data/projects";
 import Section, { tones, toneAt, type Tone } from "./Section";
 
 const tabs: { type: ProjectType; label: string; grad: string }[] = [
-  { type: "personal project", label: "Personal", grad: "from-sky to-grape" },
   { type: "professional contribution", label: "Professional", grad: "from-mint to-sky" },
+  { type: "personal project", label: "Personal", grad: "from-sky to-grape" },
   { type: "other", label: "Practice & other", grad: "from-sun to-coral" },
 ];
 
@@ -81,14 +81,14 @@ function ProjectCard({ project, tone, index }: { project: Project; tone: Tone; i
 }
 
 export default function Projects() {
-  const [active, setActive] = useState<ProjectType>("personal project");
+  const [active, setActive] = useState<ProjectType>("professional contribution");
   const list = projects.filter((p) => p.type === active);
 
   return (
     <Section
       id="projects"
-      title="Projects"
-      intro="Personal builds, work I contributed to, and practice projects."
+      title="All projects"
+      intro="Work I contributed to, personal builds and practice projects."
       icon={FolderGit2}
       tone="grape"
     >

@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { useEffect, useState, useSyncExternalStore } from "react";
+import { motion } from "framer-motion";
 import Image from "next/image";
 import { Award, Briefcase, Download, MapPin } from "lucide-react";
 import { FaGithub, FaLinkedin, FaWhatsapp } from "react-icons/fa";
@@ -34,22 +34,27 @@ const toneClass = {
   plain: "",
 };
 
+const motionQuery = "(prefers-reduced-motion: reduce)";
+const subscribeMotion = (onChange: () => void) => {
+  const mq = window.matchMedia(motionQuery);
+  mq.addEventListener("change", onChange);
+  return () => mq.removeEventListener("change", onChange);
+};
+
 function CodeCard() {
-  const reduce = useReducedMotion();
+  const reduce = useSyncExternalStore(subscribeMotion, () => window.matchMedia(motionQuery).matches, () => false);
   const total = codeLines.reduce((n, l) => n + l.reduce((m, s) => m + s.text.length, 0), 0);
-  const [shown, setShown] = useState(reduce ? total : 0);
+  const [typed, setTyped] = useState(0);
+  const shown = reduce ? total : typed;
 
   useEffect(() => {
-    if (reduce) {
-      setShown(total);
-      return;
-    }
+    if (reduce) return;
     let i = 0;
     let id: ReturnType<typeof setInterval> | undefined;
     const start = setTimeout(() => {
       id = setInterval(() => {
         i += 2;
-        setShown(Math.min(i, total));
+        setTyped(Math.min(i, total));
         if (i >= total && id) clearInterval(id);
       }, 28);
     }, 900);
@@ -59,7 +64,6 @@ function CodeCard() {
     };
   }, [reduce, total]);
 
-  let budget = shown;
   return (
     <div className="w-[300px] rounded-xl border border-line bg-surface/95 shadow-[0_18px_40px_-18px_rgb(15_23_42/0.35)] backdrop-blur sm:w-[340px]">
       <div className="flex items-center gap-1.5 border-b border-line px-4 py-2.5">
@@ -71,10 +75,12 @@ function CodeCard() {
       <pre className="overflow-hidden px-4 py-3.5 font-code text-[12px] leading-[1.7] text-ink sm:text-[12.5px]" aria-label="C# code: a developer object with role Full Stack .NET, stack .NET, React and SQL, open to work">
         {codeLines.map((line, li) => {
           const lineLen = line.reduce((m, s) => m + s.text.length, 0);
-          const before = budget;
+          // characters typed so far that fall on or after this line
+          const lineStart = codeLines.slice(0, li).flat().reduce((m, s) => m + s.text.length, 0);
+          const before = Math.max(0, shown - lineStart);
           const out = line.map((seg, si) => {
-            const take = Math.max(0, Math.min(seg.text.length, budget));
-            budget -= take;
+            const segStart = line.slice(0, si).reduce((m, s) => m + s.text.length, 0);
+            const take = Math.max(0, Math.min(seg.text.length, before - segStart));
             return take > 0 ? (
               <span key={si} className={toneClass[seg.tone ?? "plain"]}>
                 {seg.text.slice(0, take)}
@@ -115,7 +121,7 @@ export default function Hero() {
           WebkitMaskImage: "radial-gradient(ellipse at 50% 40%, black 30%, transparent 75%)",
         }}
       />
-      <div className="relative mx-auto grid min-h-[100svh] max-w-6xl items-center gap-14 px-5 pb-16 pt-28 sm:px-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-10 lg:pt-24">
+      <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 pb-8 pt-24 sm:px-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-10">
         {/* Text */}
         <motion.div variants={container} initial="hidden" animate="show">
           <motion.div
@@ -144,8 +150,8 @@ export default function Hero() {
           </motion.div>
 
           <motion.p variants={item} className="mt-5 max-w-[34rem] text-[17px] leading-relaxed text-muted">
-            I build business software that teams rely on every day: POS, HR and e-commerce systems with
-            ASP.NET Core, Web API, React and SQL Server.
+            I build business software that teams rely on every day: POS, HR, e-commerce and building
+            management systems, using ASP.NET Core, React, React Native and SQL Server.
           </motion.p>
 
           <motion.div variants={item} className="mt-9 flex flex-wrap items-center gap-3">

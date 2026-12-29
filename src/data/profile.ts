@@ -5,10 +5,11 @@ export const profile = {
   email: "mdhabibnstu@gmail.com",
   phone: "+88 01581901743",
   whatsapp: "8801581901743",
-  location: "Mirpur-1, Dhaka, Bangladesh",
+  location: "Wireless, Mohakhali, Dhaka, Bangladesh",
   github: "https://github.com/habibnstu",
   linkedin: "https://linkedin.com/in/habibnstu",
   cv: "/cv/CV Habibur Rahman.pdf",
+  siteUrl: "https://habibur-portfolio-six.vercel.app",
 };
 
 export const whatsappLink = (message = "Hello MD. Habibur Rahman, I would like to hire you.") =>

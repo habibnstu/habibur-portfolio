@@ -15,6 +15,14 @@ export type Project = {
 
 export const projects: Project[] = [
   // ================= PERSONAL PROJECTS =================
+  {
+    title: "Mess Management System",
+    description:
+      "A full-stack mobile app for shared-housing (mess) operations: members, seat rent, utility bills, daily meals, market expenses, payments and monthly settlement. Built on a layered Clean Architecture REST API and a 36-table SQL Server database with stored procedures and Dapper. JWT authentication with role and permission checks keeps each mess's data isolated. Meal-rate calculation, partial and advance payment allocation and settlement are automated, with safeguards against duplicate transactions. Also includes real-time group chat, push notifications, PDF receipts and Excel report export.",
+    tech: ["React Native (Expo)", "ASP.NET Core (.NET 10)", "SQL Server", "Dapper", "SignalR", "JWT"],
+    type: "personal project",
+    github: "https://github.com/habibnstu/MessManagement",
+  },
  
   {
     "title": "TechJobs Web and Mobile Application",
@@ -77,36 +85,88 @@ export const projects: Project[] = [
 
   // ================= PROFESSIONAL CONTRIBUTIONS =================
   {
-    title: "Point of Sale (POS) System",
+    title: "E-Commerce Platform",
     description:
-      "Contributed to enterprise POS system development using ASP.NET Core Web API and MVC with SQL Server backend.",
-    tech: ["ASP.NET Core Web API", "ASP.NET MVC", "SQL Server"],
+      "A full online shopping platform for multiple fashion brands. Customers can browse, search, save to wishlist, pay online or by cash, apply vouchers, earn and redeem reward points and follow their orders. The admin panel covers products, orders, invoices, discounts, stock, banners, blogs and SEO.",
+    tech: ["Next.js 16", "React", "Tailwind CSS", "ASP.NET Core", "SQL Server"],
     type: "professional contribution",
-    github: "https://github.com/habibnstu/POS-System.git",
   },
   {
-    title: "HR Management System",
+    title: "Mingle InStyle App",
     description:
-      "Worked on HR system including employee management, leave tracking, and API integration using ASP.NET Core and Next.js.",
-    tech: ["ASP.NET Core Web API", "Next.js", "SQL Server"],
+      "The mobile shopping app for the Mingle fashion store. It includes product discovery, offers, cart, checkout, order tracking and a community area where users post, comment and chat, with admin approval and moderation tools.",
+    tech: ["React Native", "Expo Router", "Push Notifications", "i18next"],
     type: "professional contribution",
-    github: "https://github.com/habibnstu/HR-Management-System.git",
   },
   {
-    title: "E-Commerce Enterprise Platform",
+    title: "PropHub Mobile App",
     description:
-      "Developed backend APIs for enterprise eCommerce system with order processing and product management.",
-    tech: ["ASP.NET Core Web API", "Next.js", "SQL Server"],
+      "A property management app that connects owners, tenants and residents. Owners manage buildings, units, bills and collections. Tenants send connection requests, track expenses and file complaints. It also has to-let search and prayer times.",
+    tech: ["React Native", "Expo"],
     type: "professional contribution",
-    github: "https://github.com/habibnstu/ECommerce-Enterprise-API.git",
   },
   {
-    title: "KPI Dashboard System",
+    title: "PropHub Web",
     description:
-      "Built KPI reporting system for performance tracking using ASP.NET Web Forms and SQL Server.",
-    tech: ["ASP.NET Web Forms", "SQL Server"],
+      "The web version of PropHub, with separate dashboards for owners, tenants and society members, plus a public property listing page.",
+    tech: ["Next.js", "React", "Tailwind CSS"],
     type: "professional contribution",
-    github: "https://github.com/habibnstu/KPI-Dashboard.git",
+  },
+  {
+    title: "VMS, Building Management System",
+    description:
+      "Software for building committees to handle owners, monthly service charges, gas purchase and usage, suppliers, staff, complaints and accounts, with online payment and automatic SMS and email messages.",
+    tech: ["Next.js", "Tailwind CSS", "Chart.js", "ASP.NET Core", "SQL Server"],
+    type: "professional contribution",
+  },
+  {
+    title: "FTHR, HR Management System",
+    description:
+      "An HR portal for employee records, daily and monthly attendance, leave applications and approvals, holidays and role permissions. Attendance data syncs from ZKTeco devices.",
+    tech: ["Next.js", "Tailwind CSS", "Chart.js", "ASP.NET Core", "SQL Server"],
+    type: "professional contribution",
+  },
+  {
+    title: "FtSoftwareAPI",
+    description:
+      "The central backend used by business applications for POS, e-commerce, inventory, accounts, HR, billing and building management, organised in separate API and service layers.",
+    tech: ["ASP.NET Core 6", "C#", "SQL Server", "EF Core", "Dapper", "JWT", "Swagger"],
+    type: "professional contribution",
+  },
+  {
+    title: "FTPOS, Point of Sale System",
+    description:
+      "A retail system for sales, purchase, item transfer and return, discounts, stock, barcode and thermal label printing, sales reports and accounting.",
+    tech: ["ASP.NET Core 6 MVC", "SQL Server", "ReportViewer", "ZXing", "ASP.NET Core Web API"],
+    type: "professional contribution",
+  },
+  {
+    title: "FT Accounts (FTMVCCoreUI)",
+    description:
+      "An accounting web application for chart of accounts, voucher entry, group and ledger reports, and module and role based access.",
+    tech: ["ASP.NET Core 6 MVC", "SQL Server"],
+    type: "professional contribution",
+  },
+  {
+    title: "FT Dashboard",
+    description:
+      "A management dashboard for a garment business with modules for merchandising, sourcing, planning, inspection, shipping, assets and KPI reports.",
+    tech: ["ASP.NET MVC 5", ".NET Framework 4.8", "Entity Framework", "Dapper", "RDLC Reports", "ASP.NET Web Forms"],
+    type: "professional contribution",
+  },
+  {
+    title: "FtSoftware ERP",
+    description:
+      "A web-based ERP covering accounts, commercial, compliance, HR, admin and IT operations.",
+    tech: ["ASP.NET Web Forms", "C#", "SQL Server", "AWS S3"],
+    type: "professional contribution",
+  },
+  {
+    title: "BMS API with bKash Bill Payment",
+    description:
+      "A multi-tenant backend for building management that lets residents pay service charges through bKash. bKash looks up a flat's monthly bill, sends the payment details and can verify it later by transaction ID. The API rejects wrong amounts and already paid bills, then marks the bill as paid, records the payment, creates the accounting voucher and sends an SMS confirmation. The same project also contains the PropHub APIs for properties, tenants, bills, expenses and complaints.",
+    tech: ["ASP.NET Core 8", "C#", "SQL Server", "EF Core", "Dapper", "JWT", "Swagger"],
+    type: "professional contribution",
   },
   {
     title: "Exam Management Platform",
@@ -114,7 +174,6 @@ export const projects: Project[] = [
       "Contributed to internal exam management system including workflows and reporting modules.",
     tech: ["ASP.NET Core", "SQL Server"],
     type: "professional contribution",
-    github: "https://github.com/habibnstu/Exam-Management-Platform.git",
   },
 
   // ================= OTHER PROJECTS =================
