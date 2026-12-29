@@ -21,12 +21,12 @@ export const skillCategories = [
   },
   {
     title: "Integrations",
-    skills: ["bKash", "ZKTeco Devices", "Google Drive API", "Google & Facebook Login", "Conversion Tracking"],
+    skills: ["bKash", "ZKTeco Devices"],
     learning: "AI integration",
     usedIn: "BMS API (bKash), FTHR (ZKTeco)",
   },
   {
     title: "Languages & Tools",
-    skills: ["C#", "SQL", "JavaScript", "XML", "Visual Studio", "VS Code", "Git", "GitHub", "Crystal Reports"],
+    skills: ["C#", "SQL", "JavaScript", "Visual Studio", "VS Code", "Git", "GitHub"],
   },
 ];

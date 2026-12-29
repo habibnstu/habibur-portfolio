@@ -246,16 +246,14 @@ export const projects: Project[] = [
     "github": "https://github.com/habibnstu/CustomerHub-EFCore-ASP.NET-MasterDetail"
   },
   {
-    "title": "Company Management System (ADO.NET, XML & Reporting)",
-    "description": "Desktop-based Company Management System built using ADO.NET, XML, and Crystal Reports with essential CRUD operations, XML-based data import/export, and printable reports for managing company, employee, and department data.",
+    "title": "Company Management System (ADO.NET & Reporting)",
+    "description": "Desktop-based Company Management System built using ADO.NET with essential CRUD operations, data import/export and printable reports for managing company, employee, and department data.",
     "tech": [
       "C#",
       ".NET Framework",
       "Windows Forms",
       "ADO.NET",
-      "SQL Server",
-      "XML",
-      "Crystal Reports"
+      "SQL Server"
     ],
     "type": "other",
     "github": "https://github.com/habibnstu/CompanyManagement-ADO-XML-Report"

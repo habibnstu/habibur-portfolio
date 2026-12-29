@@ -33,10 +33,9 @@ export const professionalTraining: TrainingItem[] = [
       "SQL Server",
       "Angular",
       "React",
-      ".NET MAUI",
     ],
 
     overview:
-      "Hands-on training covering C#, .NET 6, ASP.NET Core MVC & Web API, Entity Framework Core, SQL Server 2019/2022, Angular, React, Blazor, and .NET MAUI, with real-world project development."
+      "Hands-on training covering C#, .NET 6, ASP.NET Core MVC & Web API, Entity Framework Core, SQL Server 2019/2022, Angular, React and Blazor, with real-world project development."
   }
 ];
