@@ -45,7 +45,7 @@ const responses = {
 
   experience: `**Professional Experience:**
 
-**Jr. Officer, IT Department** | Fashion Tax Ltd, Dhaka | September 2025 - Present
+**Jr. Officer (Software Developer), IT Department** | Fashion Tax Ltd, Dhaka | September 2025 - Present
 
 **Key Responsibilities:**
 • Maintaining and enhancing features of a large-scale POS system

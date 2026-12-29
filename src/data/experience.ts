@@ -11,7 +11,7 @@ export type ExperienceItem = {
 export const experience: ExperienceItem[] = [
   {
     company: "Fashion Tax Ltd",
-    role: "Jr. Officer, IT Department",
+    role: "Jr. Officer (Software Developer), IT Department",
     duration: "2025 - Present",
     location: "Dhaka, Bangladesh",
     description:
